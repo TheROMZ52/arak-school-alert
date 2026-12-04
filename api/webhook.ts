@@ -56,11 +56,7 @@ function getBot() {
       const aqi = air.current?.us_aqi;
       const minTemp = weather.daily?.temperature_2m_min?.[1];
       const snow = weather.daily?.snowfall_sum?.[1];
-      const estimate = estimateClosure({
-        aqi,
-        minTemperature: minTemp,
-        snowProbability: typeof snow === "number" && snow > 0 ? 60 : 0
-      });
+      const estimate = estimateClosure({ aqi, minTemperature: minTemp, snowfallAmount: snow });
       await ctx.reply(
         `📊 گزارش رادار تعطیلی اراک\nمقاطع: متوسطه اول و دوم\n\n🌫 شاخص هوا: ${aqi ?? "نامشخص"} (${describeAqi(aqi)})\n🌡 کمینه دمای فردا: ${minTemp ?? "نامشخص"}°C\n❄️ برف پیش‌بینی‌شده: ${snow ?? "نامشخص"} mm\n\n🔎 برآورد اولیه: ${estimate.percent}٪\nوضعیت: ${estimate.status}\nاطمینان: ${estimate.confidence}\n\nدلایل:\n${estimate.reasons?.map((reason) => "• " + reason).join("\n") ?? "• تعطیلی رسمی اعلام شده است"}\n\n⚠️ این عدد پیش‌بینی رسمی نیست. تا اعلام مرجع رسمی، وضعیت مدارس قطعی محسوب نمی‌شود.\nمنابع داده: Open-Meteo`
       );
