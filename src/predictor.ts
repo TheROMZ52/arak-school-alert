@@ -1,7 +1,7 @@
 type Inputs = {
   aqi?: number;
   minTemperature?: number;
-  snowProbability?: number;
+  snowfallAmount?: number;
   officialClosureConfirmed?: boolean;
   diseaseNoticeConfirmed?: boolean;
 };
@@ -29,8 +29,10 @@ export function estimateClosure(input: Inputs) {
     score += 7; reasons.push("سرمای قابل توجه پیش‌بینی شده است");
   }
 
-  if (typeof input.snowProbability === "number" && input.snowProbability >= 60) {
-    score += 15; reasons.push("احتمال بارش قابل توجه است");
+  if (typeof input.snowfallAmount === "number" && input.snowfallAmount >= 5) {
+    score += 12; reasons.push("بارش برف قابل توجه پیش‌بینی شده است");
+  } else if (typeof input.snowfallAmount === "number" && input.snowfallAmount > 0) {
+    score += 5; reasons.push("بارش برف پیش‌بینی شده است");
   }
 
   if (input.diseaseNoticeConfirmed) {
